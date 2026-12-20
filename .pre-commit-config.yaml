@@ -42,13 +42,6 @@ repos:
         args: [--fix=lf]
       - id: check-merge-conflict
       - id: check-executables-have-shebangs
-  - repo: local
-    hooks:
-      - id: pygrep
-        name: Prevent accidental pushes with X​X​X markers
-        language: pygrep
-        entry: '\bXXX\b'
-        stages: [pre-push]
   - repo: https://github.com/rbubley/mirrors-prettier
     rev: "515f543f5718ebfd6ce22e16708bb32c68ff96e1" # frozen: v3.8.3
     hooks:
@@ -80,6 +73,11 @@ repos:
         language: python
         entry: taplo format
         additional_dependencies: ["taplo==0.9.3"]
+      - id: pygrep
+        name: Prevent accidental pushes with X​X​X markers
+        language: pygrep
+        entry: '\bXXX\b'
+        stages: [pre-push]
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: "6fec9b7edb08fd9989088709d864a7826dc74e80" # frozen: v0.15.12
     hooks:
