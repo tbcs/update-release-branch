@@ -66,6 +66,11 @@ repos:
         files: ""
   - repo: local
     hooks:
+      - id: ruff-format
+        name: Check/fix Python style (ruff)
+        types: [python]
+        language: system
+        entry: uv run --frozen --only-group dev ruff format --force-exclude
       - id: style-toml
         name: Check/fix TOML style (taplo)
         types: [toml]
@@ -78,8 +83,3 @@ repos:
         language: pygrep
         entry: '\bXXX\b'
         stages: [pre-push]
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "6fec9b7edb08fd9989088709d864a7826dc74e80" # frozen: v0.15.12
-    hooks:
-      - id: ruff-format
-        name: Check/fix Python style (ruff)
