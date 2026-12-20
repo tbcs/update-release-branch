@@ -71,6 +71,11 @@ repos:
         types: [python]
         language: system
         entry: uv run --frozen --only-group dev ruff format --force-exclude
+      - id: ruff-check
+        name: Check Python lint rules (ruff)
+        types: [python]
+        language: system
+        entry: uv run --frozen --only-group dev ruff check --force-exclude
       - id: style-toml
         name: Check/fix TOML style (taplo)
         types: [toml]
