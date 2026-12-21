@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.12.*"
 
 [[package]]
@@ -192,8 +192,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "click", specifier = ">=8.1.8" },
-    { name = "gitpython", specifier = ">=3.1.44" },
+    { name = "click", specifier = "==8.2.1" },
+    { name = "gitpython", specifier = "==3.1.50" },
 ]
 
 [package.metadata.requires-dev]
