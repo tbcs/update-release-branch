@@ -10,6 +10,11 @@ runs:
       run: |
         uv run mypy .
 
+    - name: Type check code with Pyrefly
+      shell: bash
+      run: |
+        uv run pyrefly check
+
     - name: Validate code with linters
       shell: bash
       run: |

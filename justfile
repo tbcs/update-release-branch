@@ -29,6 +29,7 @@ lock:
 # run validations and linters
 check:
     uv run mypy .
+    uv run pyrefly check
     uv run ruff check
 
 # clean the source tree (build artifacts etc.)
