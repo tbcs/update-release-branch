@@ -138,7 +138,7 @@ def _repository_path_option() -> Callable[[Callable[P, R]], Callable[P, R]]:
     is_flag=True,
     default=False,
 )
-def update_release_branch(  # noqa: C901, PLR0912, PLR0913, PLR0915
+def update_release_branch(  # noqa: C901, PLR0912, PLR0913, PLR0915, PLR0917
     version: str,
     release_branch: str,
     commit_msg: str | None,
