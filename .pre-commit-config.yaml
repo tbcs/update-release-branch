@@ -43,7 +43,7 @@ repos:
       - id: check-merge-conflict
       - id: check-executables-have-shebangs
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: "515f543f5718ebfd6ce22e16708bb32c68ff96e1" # frozen: v3.8.3
+    rev: "95bfc3e4fe1aaeb838617a6f0c949684b2b84e91" # frozen: v3.10.3
     hooks:
       - id: prettier
         name: Check/fix Markdown style (prettier)
@@ -51,14 +51,14 @@ repos:
         files: ""
         args: [--prose-wrap=always]
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: "515f543f5718ebfd6ce22e16708bb32c68ff96e1" # frozen: v3.8.3
+    rev: "95bfc3e4fe1aaeb838617a6f0c949684b2b84e91" # frozen: v3.10.3
     hooks:
       - id: prettier
         name: Check/fix JSON style (prettier)
         types: [json]
         files: ""
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: "515f543f5718ebfd6ce22e16708bb32c68ff96e1" # frozen: v3.8.3
+    rev: "95bfc3e4fe1aaeb838617a6f0c949684b2b84e91" # frozen: v3.10.3
     hooks:
       - id: prettier
         name: Check/fix YAML style (prettier)
