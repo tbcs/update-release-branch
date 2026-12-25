@@ -39,7 +39,7 @@ runs:
     - name: Setup Python environment
       uses: actions/setup-python@v7
       with:
-        python-version-file: "pyproject.toml"
+        python-version-file: "${{ github.action_path }}/pyproject.toml"
 
     - name: Install Python dependencies
       shell: bash
