@@ -5,7 +5,13 @@ requires-python = "==3.14.*"
 dependencies = ["click==8.5.1", "gitpython==3.2.1"]
 
 [dependency-groups]
-dev = ["mypy==2.5.0", "pyrefly==1.5.3", "ruff==0.17.8", "ty==1.5.0"]
+dev = [
+  "mypy==2.5.0",
+  "pyrefly==1.5.3",
+  "ruff==0.17.8",
+  "taplo==0.9.3",
+  "ty==1.5.0",
+]
 
 [tool.ruff]
 target-version = "py314"

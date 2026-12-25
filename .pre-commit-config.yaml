@@ -74,9 +74,8 @@ repos:
         name: Check/fix TOML style (taplo)
         types: [toml]
         files: ""
-        language: python
-        entry: taplo format
-        additional_dependencies: ["taplo==0.9.3"]
+        language: system
+        entry: uv run --frozen --only-group dev taplo format
       - id: pygrep
         name: Prevent accidental pushes with X​X​X markers
         language: pygrep
