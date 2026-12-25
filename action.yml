@@ -37,7 +37,7 @@ runs:
         version: "0.14.0"
 
     - name: Setup Python environment
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@v7
       with:
         python-version-file: "pyproject.toml"
 
