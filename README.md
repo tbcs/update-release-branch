@@ -101,10 +101,10 @@ permissions:
 jobs:
   release:
     name: Release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set version
         run: |
@@ -225,7 +225,7 @@ set-version:
   stage: build
   rules:
     - if: "$CI_COMMIT_BRANCH == 'main'"
-  image: library/alpine:3.21
+  image: library/alpine:3.25
   script:
     - echo "VERSION=$(date -u +%Y%m%d%H%M%S).${CI_COMMIT_SHORT_SHA}" >>
       variables.env
@@ -242,7 +242,7 @@ prepare-release:
   resource_group: release
   needs:
     - job: set-version
-  image: library/alpine:3.21
+  image: library/alpine:3.25
   script:
     # make release-specific changes
     - sed -i "s foobar:latest foobar:${VERSION} g" versions.txt
@@ -303,6 +303,13 @@ While update-release-branch was designed primarily for use with GitHub Actions
 and GitLab CI, it can also be used in other CI environments or run manually on a
 local machine — as long as Git authentication is correctly configured using the
 `setup-remote` subcommand.
+
+The `tibi/update-release-branch` Docker image contains everything the tool
+needs. To run the script without the image, you need:
+
+- Python 3.14
+- Git 2.35 or newer
+- [uv](https://docs.astral.sh/uv/) to install the Python dependencies
 
 > ⚠️ **Caution when running locally:** The `update` subcommand performs a
 > destructive `git clean` operation. To avoid accidental data loss when running
