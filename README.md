@@ -158,7 +158,7 @@ changes to the repository. The following types are supported:
 
 - [Project access token](https://docs.gitlab.com/ee/user/project/settings/project_access_tokens.html)
 - [Personal access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html)
-- [`CI_JOB_TOKEN`](https://docs.gitlab.com/17.10/ci/jobs/ci_job_token/#allow-git-push-requests-to-your-project-repository)
+- [`CI_JOB_TOKEN`](https://docs.gitlab.com/ci/jobs/ci_job_token/#allow-git-push-requests-to-your-project-repository)
 
 ##### Using project and personal access tokens
 
@@ -169,10 +169,10 @@ or higher in the respective project.
 
 The token should have the following scopes:
 
-| Scope              | Why it's needed                                |
-| ------------------ | ---------------------------------------------- |
-| `write_repository` | to push changes to the repository              |
-| `api` (optional)   | to create a GitLab Release using `release-cli` |
+| Scope              | Why it's needed                         |
+| ------------------ | --------------------------------------- |
+| `write_repository` | to push changes to the repository       |
+| `api` (optional)   | to create a GitLab Release using `glab` |
 
 Make the token accessible to the job by configuring it as a CI/CD variable (e.g.
 `GIT_REMOTE_ACCESS_TOKEN`). Then configure Git authentication as follows:
@@ -186,9 +186,8 @@ update-release-branch setup-remote \
 
 ##### Using `CI_JOB_TOKEN`
 
-> ⚠️ As of April 2025, this feature only works on self-managed GitLab instances.
-> See:
-> [gitlab-org/gitlab#389060](https://gitlab.com/gitlab-org/gitlab/-/issues/389060)
+Pushing with a job token must be allowed in the project's settings, see the
+[GitLab documentation](https://docs.gitlab.com/ci/jobs/ci_job_token/#allow-git-push-requests-to-your-project-repository).
 
 If you're using the built-in `CI_JOB_TOKEN`, configure the Git authentication
 like this:
@@ -289,7 +288,7 @@ release:
   needs:
     - job: set-version
     - job: update-release-branch
-  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  image: registry.gitlab.com/gitlab-org/cli:latest
   script:
     - echo "Creating release"
   release:
