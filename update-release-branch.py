@@ -367,7 +367,7 @@ def create_git_remote_url(
 ) -> str:
     orig = urlparse(repository_url)
     netloc = f"{user}:{access_token}@{orig.hostname}"
-    url_with_access_token = str(urlunparse(orig._replace(netloc=netloc)))
+    url_with_access_token = urlunparse(orig._replace(netloc=netloc))
     return url_with_access_token
 
 
@@ -413,7 +413,7 @@ def configure_logging(debug: bool) -> None:
 
 
 def check_git_version(minimum_version: tuple[int, int]) -> None:
-    git_version_output = str(git.Git().execute(["git", "--version"]))
+    git_version_output = git.Git().execute(["git", "--version"])
     version_string = git_version_output.strip().split()[-1]
     (major, minor, *_rest) = map(int, version_string.split("."))
 
