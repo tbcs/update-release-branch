@@ -45,6 +45,11 @@ jobs:
           tags: |
             ${{ vars.DOCKER_IMAGE_NAME }}:latest
 
+      - name: Smoke test Docker image
+        run: |
+          docker run --rm --pull never "${{ vars.DOCKER_IMAGE_NAME }}:latest" \
+            update-release-branch --help
+
       - name: Check Docker image efficiency
         uses: MaxymVlasov/dive-action@9bfaea6c0b1e49111459b2cb3f9275fa4094a63e # v2.0.1
         with:
